@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>掌控感仪表盘 - 我的100天登出计划</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-top">
+                <h1 class="title">📓 我的100天登出计划</h1>
+                <div class="header-stats">
+                    <div class="countdown-card">
+                        <span class="countdown-label">倒计时</span>
+                        <span class="countdown-value" id="countdown">336天</span>
+                    </div>
+                    <div class="streak-card">
+                        <span class="streak-label">连续打卡</span>
+                        <span class="streak-value" id="streak">0天</span>
+                    </div>
+                </div>
+            </div>
+            <div class="date-display">
+                <span id="current-date">2026年4月9日</span>
+                <span class="weekday" id="weekday">星期四</span>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-tab="daily"><span class="nav-icon">📝</span><span class="nav-text">今日记录</span></button>
+            <button class="nav-btn" data-tab="badges"><span class="nav-icon">🏆</span><span class="nav-text">成就徽章</span></button>
+            <button class="nav-btn" data-tab="ritual"><span class="nav-icon">✨</span><span class="nav-text">仪式</span></button>
+            <button class="nav-btn" data-tab="review"><span class="nav-icon">📊</span><span class="nav-text">周回顾</span></button>
+            <button class="nav-btn" data-tab="history"><span class="nav-icon">📖</span><span class="nav-text">历史</span></button>
+        </nav>
+
+        <main class="content">
+            <!-- 今日记录 -->
+            <section class="tab-content active" id="daily-tab">
+                <div class="notebook">
+                    <div class="notebook-header">
+                        <span class="notebook-icon">📔</span>
+                        <span>今日记录</span>
+                        <span class="check-status" id="check-status">⏳ 待打卡</span>
+                    </div>
+                    
+                    <div class="form-section">
+                        <label class="section-label">💣 避坑1点</label>
+                        <textarea id="pitfall-content" placeholder="今天又踩了什么坑？"></textarea>
+                        <label class="section-label">💡 结论</label>
+                        <textarea id="pitfall-conclusion" placeholder="下次如何避免？"></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="section-label">🧪 管理实验</label>
+                        <textarea id="experiment-action" placeholder="今天做了什么管理实验？"></textarea>
+                        <label class="section-label">📊 结果</label>
+                        <textarea id="experiment-result" placeholder="实验结果如何？"></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="section-label">🌱 微习惯</label>
+                        <input type="text" id="micro-habit" placeholder="今天完成了什么小习惯？">
+                    </div>
+
+                    <div class="form-section mood-section">
+                        <label class="section-label">😊 今日心情</label>
+                        <div class="mood-picker" id="mood-picker">
+                            <button class="mood-btn" data-mood="😄" data-label="超开心">😄</button>
+                            <button class="mood-btn" data-mood="😊" data-label="开心">😊</button>
+                            <button class="mood-btn" data-mood="😐" data-label="一般">😐</button>
+                            <button class="mood-btn" data-mood="😔" data-label="难过">😔</button>
+                            <button class="mood-btn" data-mood="😤" data-label="生气">😤</button>
+                            <button class="mood-btn" data-mood="🌤️" data-label="晴朗">🌤️</button>
+                            <button class="mood-btn" data-mood="⛈️" data-label="阴雨">⛈️</button>
+                        </div>
+                        <div class="selected-mood" id="selected-mood">☀️ 点击选择心情</div>
+                    </div>
+
+                    <button class="save-btn" id="save-daily">
+                        <span class="btn-icon">💾</span>
+                        保存今日记录
+                    </button>
+                </div>
+            </section>
+
+            <!-- 成就徽章 -->
+            <section class="tab-content" id="badges-tab">
+                <div class="badges-container">
+                    <h2 class="section-title">🏆 成就徽章</h2>
+                    <p class="section-desc">设定容易触发的"成就点"，达成后给自己微小的奖励</p>
+                    <div class="badges-grid" id="badges-grid"></div>
+                    <div class="achieved-badges">
+                        <h3>✨ 已获得徽章</h3>
+                        <div class="achieved-list" id="achieved-list">
+                            <p class="empty-hint">还没有获得任何徽章，继续加油！</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 仪式 -->
+            <section class="tab-content" id="ritual-tab">
+                <div class="ritual-container">
+                    <h2 class="section-title">✨ 开始与结束仪式</h2>
+                    
+                    <div class="ritual-cards">
+                        <div class="ritual-card morning">
+                            <div class="ritual-header">
+                                <span class="ritual-icon">🌅</span>
+                                <h3>晨间启动</h3>
+                                <span class="ritual-time">工作前1分钟</span>
+                            </div>
+                            <div class="ritual-content">
+                                <p class="ritual-quote">"今天，我为自己的未来记录1个坑，做1次实验，完成1件小事。"</p>
+                                <textarea id="morning-pledge" placeholder="写下今天的三个小目标..."></textarea>
+                                <button class="ritual-btn" id="morning-btn"><span>🌅 完成晨间启动</span></button>
+                                <div class="ritual-status" id="morning-status">
+                                    <span class="status-icon">⏳</span>
+                                    <span class="status-text">待完成</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ritual-card evening">
+                            <div class="ritual-header">
+                                <span class="ritual-icon">🌙</span>
+                                <h3>晚间收尾</h3>
+                                <span class="ritual-time">下班前2分钟</span>
+                            </div>
+                            <div class="ritual-content">
+                                <p class="ritual-quote">"今天的任务已完成，现在切换回我自己的时间。"</p>
+                                <div class="checklist">
+                                    <label class="check-item"><input type="checkbox" id="evening-check-1"><span>今日记录已完成</span></label>
+                                    <label class="check-item"><input type="checkbox" id="evening-check-2"><span>任务已交接/关闭</span></label>
+                                    <label class="check-item"><input type="checkbox" id="evening-check-3"><span>明天计划已列出</span></label>
+                                </div>
+                                <button class="ritual-btn" id="evening-btn"><span>🌙 完成晚间收尾</span></button>
+                                <div class="ritual-status" id="evening-status">
+                                    <span class="status-icon">⏳</span>
+                                    <span class="status-text">待完成</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ritual-tip">
+                        <span class="tip-icon">💡</span>
+                        <p>这个动作是告诉大脑"工作模式已关闭"。合上笔记本、锁上抽屉，或轻声说一句开启仪式语。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 周回顾 -->
+            <section class="tab-content" id="review-tab">
+                <div class="review-container">
+                    <h2 class="section-title">📊 每周胜利回顾</h2>
+                    
+                    <div class="review-info">
+                        <p class="review-time">⏰ 时间：每周五下午或周日晚上，固定10分钟</p>
+                        <p class="review-action">📋 动作：快速翻阅本周记录，标出感触点，写下总结</p>
+                    </div>
+
+                    <div class="review-section">
+                        <h3>📅 选择周次</h3>
+                        <select id="review-week" class="week-selector">
+                            <option value="">请选择周次</option>
+                        </select>
+                    </div>
+
+                    <div class="review-section" id="week-records">
+                        <h3>📝 本周记录摘要</h3>
+                        <div class="week-summary" id="week-summary">
+                            <p class="empty-hint">请选择周次查看记录</p>
+                        </div>
+                    </div>
+
+                    <div class="review-section">
+                        <h3>⭐ 本周感触点</h3>
+                        <textarea id="review-highlights" placeholder="标出最让你有感触的1-2条记录..."></textarea>
+                    </div>
+
+                    <div class="review-section">
+                        <h3>💬 本周总结</h3>
+                        <textarea id="review-summary" placeholder="用大一点的字体写下一句总结..."></textarea>
+                    </div>
+
+                    <div class="review-section">
+                        <h3>🎁 本周小确幸</h3>
+                        <div class="reward-options">
+                            <label class="reward-item"><input type="checkbox" name="reward" value="flower"><span>🌸 买一束花</span></label>
+                            <label class="reward-item"><input type="checkbox" name="reward" value="bath"><span>🛁 享受一次更长的沐浴</span></label>
+                            <label class="reward-item"><input type="checkbox" name="reward" value="movie"><span>🎬 看一部想看的电影</span></label>
+                            <label class="reward-item"><input type="checkbox" name="reward" value="dessert"><span>🍰 享受一份甜点</span></label>
+                        </div>
+                    </div>
+
+                    <button class="save-btn" id="save-review">
+                        <span class="btn-icon">💾</span>
+                        保存周回顾
+                    </button>
+                </div>
+            </section>
+
+            <!-- 历史 -->
+            <section class="tab-content" id="history-tab">
+                <div class="history-container">
+                    <h2 class="section-title">📖 历史记录</h2>
+                    
+                    <div class="history-toolbar">
+                        <div class="search-box">
+                            <input type="text" id="history-search" placeholder="搜索记录...">
+                        </div>
+                        <div class="filter-btns">
+                            <button class="filter-btn active" data-filter="all">全部</button>
+                            <button class="filter-btn" data-filter="pitfall">避坑</button>
+                            <button class="filter-btn" data-filter="experiment">实验</button>
+                            <button class="filter-btn" data-filter="habit">习惯</button>
+                        </div>
+                    </div>
+
+                    <div class="history-list" id="history-list">
+                        <p class="empty-hint">暂无记录</p>
+                    </div>
+
+                    <div class="history-actions">
+                        <button class="action-btn export" id="export-data"><span>📤</span> 导出数据</button>
+                        <button class="action-btn import" id="import-data"><span>📥</span> 导入数据</button>
+                        <button class="action-btn danger" id="clear-data"><span>🗑️</span> 清空数据</button>
+                    </div>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </div>
+            </section>
+        </main>
+
+        <div class="toast" id="toast">
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
